@@ -1,7 +1,7 @@
 ---
 name: vyomx-editing-skill
-description: Edit and plan short-form vertical videos with the VyomX system — dark studio, direct-to-camera, engineered kinetic text, proof cutaways, one idea, one CTA. Use for agency Reels, founder videos, expert talking-head edits, kinetic-text edits, edit plans, shot lists, and AI-assisted video editing in Claude Code or Antigravity.
-version: 2.0.0
+description: Edit and plan short-form vertical videos with the VyomX system — dark studio, direct-to-camera, engineered kinetic text, proof cutaways, one idea, one CTA. Use for agency Reels, founder videos, expert talking-head edits, kinetic-text edits, reference-video study, effect-catalogue planning, talk-plus-screen edits, long-video-to-Reel cuts, edit plans, shot lists, and AI-assisted video editing in Claude Code or Antigravity.
+version: 2.1.0
 license: MIT
 ---
 
@@ -610,7 +610,370 @@ The edit ships only when **every** box passes. One failure = fix and re-check.
 
 ---
 
-## 18. The One-Line Summary
+## 18. Reference Study System — Measure, Don't Guess
+
+When the user gives a reference video, do not copy its script, music,
+footage, or signature lines. Study its *mechanics* and rebuild them with
+original words and owned/licensed assets.
+
+### 18.1 Breakdown pass
+
+Create a breakdown table before designing anything:
+
+| Field | Record |
+|---|---|
+| Shot / layer | Start, end, duration, hard cut or soft change |
+| Picture | Speaker, screen, card, chart, photo, document, map |
+| Text | Exact on-screen words, position, size, in/out time |
+| Motion | What moves, first moving frame, peak frame, settle frame |
+| Colour | Dominant colours as hex values at the settled frame |
+| Sound | Hit time, kind (whoosh/click/impact/stroke), level vs voice |
+| Speech | Spoken word each graphic is anchored to |
+| Purpose | Hook, proof, turn, list, CTA, or decoration (delete decoration) |
+
+- **Cut-based video:** detect shots, save one keyframe per shot, and build
+  contact sheets (about 30 frames per sheet) for fast visual review.
+- **One-take talking-head video:** shots will not reveal the edit. Sample
+  the frame every 0.1 s and list each overlay layer with appearance time,
+  disappearance time, position, and text. That layer list *is* the
+  breakdown.
+- Separate spoken captions from designed graphics; they obey different
+  rules and must never be counted as the same layer.
+- Verify soft changes (dissolve, flash, slide, zoom-blur) on frames; a
+  slow camera move can be misread as a transition.
+
+### 18.2 Pace fingerprint
+
+Save these numbers for every reference; they recreate the *feel* on a new
+topic better than any single effect:
+
+- Shots per minute and median shot length
+- Count of shots under 1 s and over 6 s
+- Hook length in seconds
+- How often the speaker's face returns
+- Where music changes, stops, or ducks
+- Average gap between visual events (cut, pop, card, ring, count)
+
+### 18.3 Measuring one effect
+
+For each effect worth rebuilding, measure — never eyeball:
+
+1. **Frames:** extract every frame of the range; frame *k* sits at
+   `start + (k-1)/fps`.
+2. **Motion:** first moving frame, peak frame, settle frame, moving area.
+   Fit easing from object position per frame: fast-in/slow-out, linear,
+   or overshoot.
+3. **Colour:** sample hex values at the settled frame, not mid-fade.
+4. **Text:** OCR each line with its bounding box; convert boxes to
+   fractions of frame width/height so they scale to any canvas.
+5. **Sound:** list hit times and loudness; match each hit to the picture
+   event at that instant.
+
+Record which values were measured by a tool and which were judged from
+stills. Never present a judged value as a measured one.
+
+### 18.4 Several references at once
+
+1. Note in one line what the user likes in each reference
+   ("hook of A, screens of B, end card of C"). Ask once if unstated.
+2. Study each reference separately; check every effect against its own
+   source, never against a blend.
+3. Reuse an existing catalogue effect (Section 19) before inventing a
+   duplicate; add the new reference as another example of it.
+4. If references share a look, define one theme: layers, colours, fonts,
+   layout, motion, sound. One theme per finished look.
+5. Keep reference clips short (the effect only, roughly 2–8 s, low
+   resolution). Never store a whole reference video in a shared skill.
+
+---
+
+## 19. Effect Catalogue System — Name It, Then Reuse It
+
+A named catalogue turns one-off edits into a reusable system. Every
+effect the agent builds or studies gets one entry.
+
+### 19.1 Entry schema
+
+```yaml
+id: E069                # sequential, never reused
+slug: ring-on-the-number
+name: "Ring on the number"   # plain words: what it looks like
+aliases: [highlight ring, proof ring]
+category: proof
+summary: "One line: what happens on screen"
+use_for: "When this effect earns its place"
+themes: [dark-studio]
+tags: [screen, number, proof]
+status: draft | measured | built | checked | final
+timing:
+  length_s: 2.4
+  beats: [{at: 0.00, what: "card lands"}, {at: 0.42, what: "ring draws"}]
+look: {colours: ["#E1062C"], font: "bold sans", layout: "top third"}
+sound: [{at: 0.42, kind: stroke, gain_db_vs_voice: -16}]
+params: {ring_width_px: 6, draw_frames: 14}
+steps: ["build steps an agent can repeat"]
+references: [{source: "user reference", range: "0:12-0:15"}]
+```
+
+Rules:
+
+- **Plain names only.** "Head rising over card", not "Parallax 3". A name
+  must describe what a viewer sees.
+- **Search before creating.** If the catalogue already has the effect,
+  reuse the name and add the new example.
+- **Status is earned.** `final` requires the cross-check in Section 23
+  *and* the owner's approval after watching. Never self-promote.
+- **Parameters, not baked copies.** Store sizes, colours, and timings as
+  editable params so the same effect fits new footage and topics.
+
+### 19.2 Effect families (starter taxonomy)
+
+| Family | Effects to catalogue |
+|---|---|
+| Hook | punch-in title, two numbers compared, prompt-becomes-product, comment-turns-into-DM, wall of names with counter, big red number, twist word |
+| Proof | ring on the number, count-up number, fact-check card, quote card, creator profile card, video card with counter, before/after with arrow |
+| Document / news | newspaper marker, one line marked in a post, many articles one phrase, report table walk-down, news card with chip, layered story scenes, map state-by-state |
+| Data | bars with bracket, columns that fill, height bars, effort curve, line-chart push, stock line chart, two cubes one sinks |
+| Structure | chapter card, chapter card with giant number, three-step roadmap, numbered glass cards, numbered teaser tiles, lit glass rows |
+| Screen / product | screen window with rings, prompt card with emptying bar, app logo chips, red step label, pause-and-show-steps, connector plug, e-book mock-up, link card |
+| Speaker | cut to full face, speaker card beside screen, face grid pop-in, head rising over card, split graphic-top/face-below |
+| Motion accents | punch-in zoom, camera shake, flash cut, whip-pan into ending (use sparingly; Section 17 still bans template transitions) |
+| Text | typed word captions, typed keyword chips, pain pile that collapses |
+| Ending | comment-keyword end card, coupon card fade-to-black, phone DM chat |
+
+### 19.3 Applying an effect by name
+
+When the user names an effect: load its entry, place it anchored to the
+spoken word in `timing.beats`, render only that segment first as a
+preview, cross-check it (Section 23), then compose the full video.
+If the user's own editor is the destination, deliver an editable
+template with params exposed — never a flattened clip they cannot adjust.
+
+---
+
+## 20. Precision Cutting and Talk-Plus-Screen
+
+### 20.1 Word clock
+
+- Transcribe with word-level timestamps; word times are the clock of the
+  whole edit. Anchor every cut, graphic, ring, and sound to a word, not
+  to a typed frame number.
+- Transcription word times can drift 0.2–0.6 s. Confirm cut points on
+  silences in the loudness envelope, not on word times alone.
+- For Hinglish, transcribe in Hindi mode for words; use English mode
+  only for rough cut timing.
+- After cutting, re-transcribe the cut and use the new times for all
+  graphics and sounds.
+
+### 20.2 Cut hygiene (frame-exact)
+
+- **Re-encode; never stream-copy.** Stream copy snaps to keyframes and
+  drifts. Round segment lengths to whole frames; total drift must stay
+  under one frame.
+- **Audio fades:** 10–20 ms fade at every cut edge, or every join clicks.
+- **Padding:** start a take about 0.06 s before the first word; end about
+  0.12 s after the last word. Clipped word endings are the most common
+  defect.
+- **Pauses:** compress pauses over 0.3 s toward 0.2 s, unless the pause
+  is the deliberate beat before a turn or punchline.
+- **Room tone:** lay a few seconds of the same room's silence under gaps
+  so the background does not switch on and off.
+- **Hide jump cuts** by alternating framing on the cut (zoom 1.0 / 1.2 /
+  1.32) or covering the join with a graphic.
+- **J/L cuts:** let the next shot's sound start under the current picture
+  (J) or current sound carry over the next picture (L), offset by a few
+  frames.
+- **Lip sync:** cut voice on exactly the frames each picture piece keeps.
+  Rounding audio and video separately accumulates visible drift.
+
+### 20.3 Retakes, stumbles, fillers
+
+Cut in this order: retakes (keep last good take) → stumbles and repeated
+starts → long pauses → tangents the segment does not need.
+
+- Detect repeated 1–5 word phrases within about 7 s; lists
+  ("events bhi, discord bhi") are not stumbles.
+- A transcribed word longer than 0.8 s often hides untranscribed speech;
+  re-transcribe that window before cutting.
+- Cut fillers from the end of the previous word to the start of the next,
+  with the same padding rules.
+- Never cut: a word ending, a breath that starts a strong line, or a
+  deliberate beat.
+
+### 20.4 Talk over screen recording
+
+1. OCR the screen recording once into a searchable index (about one read
+   per second).
+2. For each spoken sentence, find the recording second that shows it.
+3. Build speed-ramp keys `[(edit second, recording second), ...]` so each
+   screen moment lands on its word. Keys may jump back as an instant cut.
+   Never display a "2x" badge.
+4. **Never show an action before it is spoken** — no click, new chat, or
+   result appearing ahead of its word.
+5. Show the whole flow even if a step is unspoken; freeze the speaker
+   (still frame + silence) and walk the steps when needed.
+6. No blank screens: use process screens — tool calls, scrolling output,
+   downloads — as living B-roll.
+7. Keep the whole screen in a window shaped like the recording; zoom at
+   most 1.3×, only where the speaker points, only then.
+8. Rings track the named UI element and vanish the moment it leaves.
+   Labels sit beside the window, never over the UI, 1–2 lines, no icons.
+9. Prompt cards must be readable, with a bar that empties over 3–4 s so
+   viewers know how long to read.
+10. Keep hands and head in frame; nothing draws over the face; no bottom
+    subtitles unless essential.
+11. Work in chunks of 3–9 finished minutes; get each chunk approved
+    before building the next.
+
+---
+
+## 21. Sound Design Map
+
+One clean sound per picture event. Repeats get quieter. A sound lasts
+while its picture moves. Sparse beats busy.
+
+| Picture event | Sound | Placement |
+|---|---|---|
+| Object travels across frame | Whoosh, as long as the move | Loudest in first third |
+| Text or card arrives | Small whoosh, or click/shutter on landing | Starts just before arrival |
+| Card, logo, number appears | Shutter or click | On the appearance frame |
+| Several items in a row | Same click, quieter each time | One per item |
+| Number counts up | Soft ticks, one per step, or none | Locked to steps |
+| Line, ring, highlight draws | Stroke | Ends when the drawing ends |
+| Paper or page lands | Paper | On contact |
+| Big reveal / punchline cut | Impact or boom | After a beat of silence |
+| Flash frame | Flash + low impact | On the flash |
+
+Engineering rules:
+
+- Align the sound's **hit** (first loud moment) to the event, not the
+  file's first sample; leading silence makes effects land late. Risers
+  and swells are the exception: align their start.
+- Effects sit 10–20 dB below voice; no effect peak louder than voice.
+- Music bed about 18 dB under voice while speech plays; it may rise in
+  gaps. Change music on structure (chapter, turn), dead-stop it on a
+  punchline, and let it carry over cuts — steady music is why hard cuts
+  feel smooth.
+- Final mix: −14 LUFS integrated (profile may set −14.5), true peak
+  ≤ −1 dBTP, two-pass loudness normalisation with true-peak limiting.
+- **Music rights first.** Never use a reference's track or any song
+  without rights; platforms mute, block, or demonetise. Record the
+  track source and licence in the project. Safe sources: owner's paid
+  licence, YouTube Audio Library (check credit terms), Pixabay Music
+  (check track page), CC0/CC-BY libraries with credit, or the platform's
+  own picker when posting inside that platform.
+- An agent that cannot hear must report "measured, not heard": LUFS,
+  true peak, hit times vs picture events. The owner judges taste.
+
+---
+
+## 22. Privacy and Rights Gate
+
+Run before any screen recording enters the edit, and again on the final
+render. A phone number visible for a few frames is a failed edit.
+
+### 22.1 What to hide
+
+- Email addresses and phone numbers wherever they appear: settings,
+  checkout previews, profile pages, notifications.
+- Personal chat titles in AI-app sidebars — blur only that line, never
+  the whole sidebar.
+- Never show at all (skip those seconds instead of blurring): buyer
+  names/emails, bank/card/KYC/ID pages, private DMs, other people's
+  private data, revenue the owner did not earn.
+
+### 22.2 Tracked blur workflow
+
+1. Keep the private-strings list only in the owner's local settings —
+   never inside a shared skill, repo, or template.
+2. Sample frames every 0.1 s (0.05 s for fast scrolling), OCR each frame,
+   find every private string plus any email or 10+ digit number pattern.
+3. Blur only the matching line segment, tracked as the page scrolls.
+4. Sidebar chat titles: blur a measured zone (x, y, w, h as frame
+   fractions) only in frames where sidebar markers appear; keep menu
+   words sharp. Measure the sidebar's real width first — titles running
+   past the zone leak letters.
+5. Text OCR cannot read (tiny, stylised): add a fixed blur box manually.
+6. Blur the recording **before** editing, then re-check the finished
+   video every 0.2 s. Any readable private text = do not send.
+7. If no OCR is available, step through contact sheets of every screen
+   section by eye and state plainly that the check was by-eye.
+
+### 22.3 Reference material hygiene
+
+- Reference clips stored for study stay short, blurred at full quality
+  first, then reduced (about 540p, no audio). Posters come from the
+  blurred copy, never the original.
+- Private media — the owner's videos, photos, and music — never enters a
+  public repo or shared skill. Only text, code, schemas, and original
+  documentation are shareable.
+
+---
+
+## 23. Long-Video-to-Reel and Cross-Check
+
+### 23.1 Cutting a Reel from a long video (40–75 s shape)
+
+1. **Opening (first 3–4 s) creates context:** the viewer must know what
+   this Reel is about and what they get — a result, product, or
+   automation. Build a new opening per Reel; never repeat the last
+   Reel's pattern. A giant word behind the speaker is not context.
+2. **One story:** merge clips into a connected arc; strip long-video
+   connectors at piece starts ("aur in fact", "to", "lekin", "so now").
+3. **Proof:** real screenshots with a ring on the number, count-ups.
+4. **Screens stay 16:9** inside the Reel; crop only sides needing no
+   attention. The click lands on the spoken word "click".
+5. **Layout:** graphic or screen on top, face card below (zoom about
+   1.25×, room around the person, no head pop-out). Captions keyed to
+   words, one short chunk at a time.
+6. **End card (last ~4 s):** big plain comment keyword, "full video"
+   line, the long video's 16:9 thumbnail. The DM reward holds a real
+   resource (prompt, guide, coupon) plus the full-video link — not only
+   the link.
+
+### 23.2 Cross-check tolerances (ours vs reference)
+
+Align clips by motion first, then measure. Pass criteria:
+
+| Check | Pass when |
+|---|---|
+| Length | Within ±1 frame |
+| Motion timing | Every reference motion hit matched within ±1 frame |
+| Position and size | Moving area edges within ~6 px at 1080p |
+| Colour | Main colours within ΔE 5 (under 2 is invisible) |
+| Text | Same words, only where words must match by design |
+| Sound hits | Every hit within ±1 frame |
+
+- "Not measurable" (no motion, no sound, whole frame moving, original
+  words by design) is not a pass — inspect stills at effect start,
+  middle, and end instead.
+- Graphics over different footage: measure only the overlay region
+  (x, y, w, h fractions). Opaque cards measure cleanly; see-through
+  layers mix in the footage, so judge those from still crops and record
+  which checks are red because of footage, not the effect.
+- Timing off by 2–3 frames: re-check easing and start times against
+  measured motion on both clips. Colour off on dark backgrounds: sample
+  single points; compression inflates ΔE.
+- Keep old versions; each fix becomes a new version, never an overwrite.
+- **Final = every measurable check passes AND the owner watched the
+  comparison and approved.** If the owner accepts a measured difference,
+  record their words with the acceptance.
+
+### 23.3 Whole-video verification
+
+- [ ] Cut drift under one frame; no clicks at joins
+- [ ] Loudness at target, true peak ≤ −1 dBTP
+- [ ] Stills at every effect's start, middle, end inspected
+- [ ] Privacy check passed on the final render (Section 22)
+- [ ] First 3 seconds: context clear at phone size, hands/head in frame
+- [ ] End card keyword readable at phone size
+- [ ] Every effect's catalogue status listed; non-final items named
+- [ ] Report states measured vs by-eye vs not checked — honestly
+
+
+---
+
+## 24. The One-Line Summary
 
 **One idea. Hook in 3 seconds. Proof on screen. Three-item taste list.
 One CTA. Text is the visual. Cut everything that does not serve the idea.**

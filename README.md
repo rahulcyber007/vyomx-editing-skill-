@@ -1,6 +1,6 @@
 # VyomX Editing Skill
 
-[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://github.com/rahulcyber007/vyomx-editing-skill-)
+[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](https://github.com/rahulcyber007/vyomx-editing-skill-)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/rahulcyber007/vyomx-editing-skill-)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-orange.svg)](https://github.com/rahulcyber007/vyomx-editing-skill-)
 [![Antigravity](https://img.shields.io/badge/Antigravity-skill-purple.svg)](https://github.com/rahulcyber007/vyomx-editing-skill-)
@@ -29,6 +29,16 @@ follow without guessing:
 - **Audio spec** — −14 LUFS, true-peak ceiling, music-under-voice rule
 - **Retention mechanics** — pacing rules to apply and measure, no fake promises
 - **Caption formula, export spec, and worked examples** with full beat tables
+- **Reference study system** — shot/layer breakdowns, pace fingerprints,
+  measured motion/colour/sound, several references without blending
+- **Effect catalogue** — 10 effect families, plain names, entry schema,
+  status earned through cross-check plus owner approval
+- **Precision cutting** — word clock, frame-exact joins, retake/stumble
+  removal, talk-over-screen mapping that never shows an action early
+- **Sound design map** — one sound per event, hit alignment, music rights
+- **Privacy gate** — tracked blur and a final-render check before sending
+- **Long-video-to-Reel** shape and cross-check tolerances (±1 frame,
+  ~6 px, ΔE 5)
 - **QC gate** — every box must pass before export is declared done
 - **Honesty rules** — no invented proof, no borrowed lines, no view guarantees
 
@@ -99,6 +109,9 @@ One CTA. Text is the visual. Cut everything that does not serve the idea.**
 8. Two worked examples with complete beat tables
 9. Claude Code and Antigravity workflows
 10. Zero-defect QC gate and anti-patterns
+11. Reference study, effect catalogue, precision cutting
+12. Talk-plus-screen, sound design map, privacy gate
+13. Long-video-to-Reel and cross-check tolerances
 
 ## License
 
@@ -107,4 +120,4 @@ rules: no fake proof, no copied creator lines, no guaranteed results.
 
 ---
 
-Built by [VyomX](https://vyomx.in) · Skill version 2.0.0
+Built by [VyomX](https://vyomx.in) · Skill version 2.1.0
